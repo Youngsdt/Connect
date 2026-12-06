@@ -5,92 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CONNECT</title>
 <style>
-:root{--bg:#0b1224;--bg2:#16264a;--text:#fff;--muted:#8fa0c0;--blue:#4a90f5;--cyan:#5fd4f4;--glass:rgba(255,255,255,.07);--edge:rgba(120,170,255,.35);--err:#ff7a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
+:root{--bg:#070d1f;--text:#fff;--muted:#9fb0d0;--blue:#4a90f5;--cyan:#5fd4f4;--err:#ff7a7a;box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;color-scheme:dark}
-.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(120% 60% at 50% 0%,var(--bg2),var(--bg) 70%);overflow-y:auto}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;overflow-y:auto;background:radial-gradient(120% 60% at 50% 0%,#16264a,var(--bg) 70%)}
 .screen.on{display:flex}
+h1{font-size:42px;margin:20px 0 8px}h2{font-size:28px;margin:0 0 10px}h3{font-size:19px;margin:26px 0 12px;text-align:left}
+p{color:var(--muted);line-height:1.5;margin:0 0 18px}
 .logo{width:120px;height:120px;animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-h1{font-size:42px;margin:24px 0 8px}
-h2{font-size:28px;margin:0 0 10px}
-p{color:var(--muted);line-height:1.5;margin:0 0 18px}
 form,.btns{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
-input{font:inherit;font-size:17px;padding:16px;border-radius:16px;color:var(--text);background:var(--glass);border:1px solid var(--edge);outline:none}
+input{font:inherit;font-size:17px;padding:16px;border-radius:999px;color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(120,170,255,.35);outline:none}
 input:focus{border-color:var(--cyan)}
-button{font:inherit;font-weight:600;font-size:18px;padding:16px;border-radius:999px;cursor:pointer;color:var(--text);border:1px solid var(--edge);background:var(--glass)}
+button{font:inherit;font-weight:600;font-size:17px;padding:15px;border-radius:999px;cursor:pointer;color:var(--text);border:1px solid rgba(120,170,255,.35);background:rgba(255,255,255,.07)}
 button.main{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 24px rgba(74,144,245,.35)}
-button:disabled{opacity:.5}
-a,.link{color:var(--blue);background:none;border:0;padding:0;font-size:16px;cursor:pointer;text-decoration:underline}
-.err{color:var(--err);min-height:20px;margin:0}
-.ok{color:var(--cyan)}
+button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.link{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font-size:16px}
+.err{color:var(--err);min-height:20px;margin:0}.ok{color:var(--cyan)}
 label.chk{display:flex;gap:10px;text-align:left;color:var(--muted);font-size:15px;align-items:flex-start}
 label.chk input{width:22px;height:22px;flex:none;padding:0}
 #code{text-align:center;letter-spacing:10px;font-size:26px}
-@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+#app.on{display:block;padding:0 0 130px;text-align:left}
+.bl{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:260px;height:260px;background:#2f6bff;top:-60px;left:-80px}.b2{width:240px;height:240px;background:#8a4dff;top:38%;right:-90px;animation-delay:-6s}.b3{width:220px;height:220px;background:#00d4c8;bottom:-60px;left:10%;animation-delay:-11s}
+@keyframes drift{to{transform:translate(40px,60px) scale(1.15)}}
+.g{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 24px rgba(0,0,0,.35)}
+.lite .g{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(40,56,100,.75)}.lite .bl{display:none}
+.wrap{position:relative;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{font-weight:800;font-size:20px;letter-spacing:1px}
+.pill{border-radius:999px;padding:8px 14px;font-size:14px}
+.mq{overflow:hidden;margin:0 -16px 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tr{display:flex;gap:12px;width:max-content;animation:mqL var(--d,40s) linear infinite;padding:4px 0}
+.tr.r{animation-name:mqR}
+.mq:active .tr,.mq:hover .tr{animation-play-state:paused}
+@keyframes mqL{to{transform:translateX(-50%)}}@keyframes mqR{from{transform:translateX(-50%)}to{transform:none}}
+.lg{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:18px;text-decoration:none;border:2px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 4px rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.4)}
+.cap{white-space:nowrap;border-radius:999px;padding:10px 18px;font-size:14px;color:#e6eeff}
+.hero{text-align:center;padding:10px 0 4px}
+.orb{position:relative;width:220px;height:220px;margin:0 auto 10px}
+.orb .c{position:absolute;inset:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:1px}
+.ring{position:absolute;inset:0;animation:spin 24s linear infinite}
+.ring .lg{position:absolute;width:44px;height:44px;font-size:14px;left:88px;top:88px;transform:rotate(var(--a)) translateY(-98px) rotate(calc(-1*var(--a)))}
+.hero p{max-width:320px;margin:0 auto 16px}
+.cta{display:block;width:100%}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.st{border-radius:32px;padding:16px;text-align:center}.st b{display:block;font-size:30px}.st span{color:var(--muted);font-size:13px}
+.nets,.adv{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.nets::-webkit-scrollbar,.adv::-webkit-scrollbar{display:none}
+.net{text-align:center;font-size:12px;color:var(--muted);flex:none}.net .lg{margin:0 auto 6px;width:62px;height:62px}
+.net i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef6b6b;margin-right:4px}
+.av{flex:none;width:132px;height:132px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;color:var(--muted)}.av b{font-size:24px;color:#fff}.av em{font-style:normal;font-weight:700;color:#fff;font-size:13px}
+.empty{border-radius:32px;padding:22px;text-align:center;color:var(--muted)}
+.prem{border-radius:36px;padding:22px;text-align:center}.prem h3{text-align:center;margin:0 0 8px}
+.nav{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-around;height:68px;border-radius:999px;padding:0 8px;z-index:5}
+#app.on~.nav{display:flex}
+.nav button{background:none;border:0;box-shadow:none;padding:6px 10px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:999px}
+.nav button span{font-size:20px}.nav button.act{color:#fff;background:rgba(95,212,244,.18);box-shadow:0 0 14px rgba(95,212,244,.45)}
+.nav .plus{width:62px;height:62px;border-radius:50%;margin-top:-26px;background:linear-gradient(135deg,#5fd4f4,#4a90f5);color:#fff;font-size:34px;font-weight:300;border:2px solid rgba(255,255,255,.5);box-shadow:0 8px 22px rgba(74,144,245,.6),inset 0 2px 4px rgba(255,255,255,.6);align-items:center;justify-content:center;padding:0}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;z-index:9;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.tr,.ring,.bl,.logo{animation:none}}
 </style>
 </head>
 <body>
 
 <div class="screen on" id="splash">
   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4f4"/><stop offset="1" stop-color="#6a7ff0"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"><path d="M50 12a38 38 0 0 1 30 26"/><path d="M88 50a38 38 0 0 1-26 30"/><path d="M50 88a38 38 0 0 1-30-26"/><path d="M12 50a38 38 0 0 1 26-30"/></g></svg>
-  <h1>CONNECT</h1>
-  <p>Connectez vos réseaux.<br>Gagnez du temps.</p>
+  <h1>CONNECT</h1><p>Connectez vos réseaux.<br>Gagnez du temps.</p>
 </div>
 
 <div class="screen" id="home">
   <h2>Un seul contenu.<br>Tous vos réseaux.</h2>
   <p>Programmez vos publications et diffusez-les sur vos plateformes depuis une seule application.</p>
-  <div class="btns">
-    <button class="main" data-go="signup">Créer un compte</button>
-    <button data-go="login">Se connecter</button>
-  </div>
+  <div class="btns"><button class="main" data-go="signup">Créer un compte</button><button data-go="login">Se connecter</button></div>
 </div>
 
 <div class="screen" id="login">
-  <h2>Content de vous revoir !</h2>
-  <p>Connectez-vous pour retrouver votre espace.</p>
+  <h2>Content de vous revoir !</h2><p>Connectez-vous pour retrouver votre espace.</p>
   <form id="fLogin" novalidate>
-    <input id="lEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
-    <input id="lPass" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
-    <p class="err" id="eLogin" role="alert"></p>
-    <button class="main" type="submit">Se connecter</button>
+    <input id="lEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
+    <input id="lPass" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <p class="err" id="eLogin" role="alert"></p><button class="main" type="submit">Se connecter</button>
   </form>
   <p style="margin-top:18px">Pas encore de compte ? <button class="link" data-go="signup">Créer un compte</button></p>
 </div>
 
 <div class="screen" id="signup">
-  <h2>Rejoignez CONNECT</h2>
-  <p>Créez votre compte et commencez à gagner du temps.</p>
+  <h2>Rejoignez CONNECT</h2><p>Créez votre compte et commencez à gagner du temps.</p>
   <form id="fSignup" novalidate>
-    <input id="sName" placeholder="Nom complet" autocomplete="name" required>
-    <input id="sEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
-    <input id="sPhone" type="tel" placeholder="Numéro de téléphone (ex : 6XXXXXXXX)" autocomplete="tel">
-    <input id="sPass" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password" required>
-    <label class="chk"><input id="sOk" type="checkbox"> J'accepte les conditions d'utilisation et la politique de confidentialité.</label>
-    <p class="err" id="eSignup" role="alert"></p>
-    <button class="main" type="submit">Créer mon compte</button>
+    <input id="sName" placeholder="Nom complet" autocomplete="name">
+    <input id="sEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
+    <input id="sPhone" type="tel" placeholder="Numéro de téléphone" autocomplete="tel">
+    <input id="sPass" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password">
+    <label class="chk"><input id="sOk" type="checkbox"> J’accepte les conditions d’utilisation et la politique de confidentialité.</label>
+    <p class="err" id="eSignup" role="alert"></p><button class="main" type="submit">Créer mon compte</button>
   </form>
-  <p style="margin-top:18px">Vous avez déjà un compte ? <button class="link" data-go="login">Se connecter</button></p>
+  <p style="margin-top:18px">Déjà un compte ? <button class="link" data-go="login">Se connecter</button></p>
 </div>
 
 <div class="screen" id="verify">
-  <h2>Vérifiez votre compte</h2>
-  <p id="vInfo">Entrez le code reçu par e-mail.</p>
+  <h2>Vérifiez votre compte</h2><p id="vInfo">Entrez le code reçu par e-mail.</p>
   <form id="fVerify" novalidate>
     <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000">
-    <p class="err" id="eVerify" role="alert"></p>
-    <button class="main" type="submit">Vérifier mon compte</button>
+    <p class="err" id="eVerify" role="alert"></p><button class="main" type="submit">Vérifier mon compte</button>
     <button class="link" type="button" id="resend">Renvoyer le code</button>
   </form>
 </div>
 
 <div class="screen" id="app">
-  <h2>Bienvenue 👋</h2>
-  <p id="who"></p>
-  <p>Ton compte est actif. Les prochains écrans arrivent ici.</p>
-  <div class="btns"><button id="logout">Se déconnecter</button></div>
+  <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
+  <div class="wrap">
+    <div class="top"><span class="brand">CONNECT</span><span class="pill g" id="who"></span></div>
+    <div id="logos"></div>
+    <div class="hero">
+      <div class="orb"><div class="ring" id="ring"></div><div class="c g">CONNECT</div></div>
+      <h2>👋 Bienvenue sur CONNECT !</h2>
+      <p>Vos réseaux, vos publications et vos statistiques réunis au même endroit.</p>
+      <button class="main cta" data-soon="Créer une publication">Créer une publication</button>
+    </div>
+    <div id="bands" style="margin-top:22px"></div>
+    <h3>CONNECT en direct</h3><div class="stats" id="stats"></div>
+    <h3>Mes réseaux</h3><div class="nets" id="nets"></div>
+    <h3>Découvrez CONNECT</h3><div class="adv" id="adv"></div>
+    <h3>Votre activité récente</h3>
+    <div class="empty g">Aucune publication pour le moment.<br>Touchez + pour créer la première.</div>
+    <h3>Passez à CONNECT Premium</h3>
+    <div class="prem g"><p>Débloquez davantage de possibilités et profitez d’une gestion plus complète de vos réseaux.</p><button class="main" data-soon="Premium">Découvrir Premium</button></div>
+    <p style="text-align:center;margin-top:28px"><button class="link" id="logout">Se déconnecter</button></p>
+  </div>
 </div>
+<div class="nav g" id="nav">
+  <button class="act"><span>🏠</span>Accueil</button>
+  <button data-soon="Planning"><span>📅</span>Planning</button>
+  <button class="plus" data-soon="Créer une publication" aria-label="Créer une publication">+</button>
+  <button data-soon="Premium"><span>👑</span>Premium</button>
+  <button data-soon="Profil"><span>👤</span>Profil</button>
+</div>
+<div id="toast" class="g"></div>
 
 <script>
 var URL_='https://wdawpfrusnphcquuyaes.supabase.co';
@@ -99,89 +150,67 @@ var pendingEmail='';
 function $(id){return document.getElementById(id)}
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on')}
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
-
 function save(s){try{localStorage.setItem('connect_session',JSON.stringify(s))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('connect_session'))}catch(e){return null}}
 function clear(){try{localStorage.removeItem('connect_session')}catch(e){}}
-
-function api(path,body){
-  return fetch(URL_+'/auth/v1/'+path,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})});
-}
-function msg(d){
-  var m=(d&&(d.msg||d.error_description||d.message))||'Erreur, réessayez.';
-  if(/already registered/i.test(m))return 'Cet e-mail a déjà un compte.';
-  if(/invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';
-  if(/not confirmed/i.test(m))return 'Compte non vérifié : vérifiez votre e-mail.';
-  if(/rate limit/i.test(m))return 'Trop d\'essais, patientez un peu.';
-  if(/expired|invalid/i.test(m))return 'Code incorrect ou expiré.';
-  return m;
-}
+function api(path,body){return fetch(URL_+'/auth/v1/'+path,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})}
+function msg(d){var m=(d&&(d.msg||d.error_description||d.message))||'Erreur, réessayez.';
+if(/already registered/i.test(m))return'Cet e-mail a déjà un compte.';if(/invalid login/i.test(m))return'E-mail ou mot de passe incorrect.';
+if(/not confirmed/i.test(m))return'Compte non vérifié : vérifiez votre e-mail.';if(/rate limit/i.test(m))return'Trop d’essais, patientez un peu.';
+if(/expired|invalid/i.test(m))return'Code incorrect ou expiré.';return m}
 function busy(f,on){f.querySelector('button[type=submit]').disabled=on}
 
-function enter(d){
-  save({access:d.access_token,refresh:d.refresh_token});
-  var name=(d.user&&d.user.user_metadata&&d.user.user_metadata.full_name)||'';
-  $('who').textContent=(name?name+' · ':'')+((d.user&&d.user.email)||'');
-  show('app');
-}
+var P=[["Facebook","#1877f2","f","facebook.com"],["Instagram","#e1306c","IG","instagram.com"],["TikTok","#111","♪","tiktok.com"],["X","#000","X","x.com"],["Snapchat","#fffc00","S","snapchat.com"],["Pinterest","#e60023","P","pinterest.com"],["Reddit","#ff4500","R","reddit.com"],["Threads","#101010","@","threads.net"],["LinkedIn","#0a66c2","in","linkedin.com"],["Tumblr","#001935","t","tumblr.com"],["Bluesky","#1185fe","B","bsky.app"],["Mastodon","#6364ff","M","joinmastodon.org"],["VK","#0077ff","VK","vk.com"],["Weibo","#e6162d","微","weibo.com"],["WeChat","#07c160","WC","wechat.com"],["LINE","#06c755","L","line.me"],["KakaoTalk","#fee500","K","kakaocorp.com"],["Telegram","#26a5e4","✈","telegram.org"],["WhatsApp","#25d366","W","whatsapp.com"],["Discord","#5865f2","D","discord.com"],["YouTube","#f00","▶","youtube.com"],["Twitch","#9146ff","T","twitch.tv"],["Kick","#53fc18","K","kick.com"],["Vimeo","#1ab7ea","V","vimeo.com"],["Dailymotion","#0066dc","d","dailymotion.com"],["Rumble","#85c742","R","rumble.com"],["Likee","#ff2d55","L","likee.video"],["Kwai","#ff6a00","K","kwai.com"],["Bilibili","#00a1d6","B","bilibili.com"],["Messenger","#0099ff","m","messenger.com"],["Signal","#3a76f0","S","signal.org"],["Viber","#7360f2","V","viber.com"],["Skype","#00aff0","S","skype.com"],["Slack","#4a154b","S","slack.com"],["Teams","#6264a7","T","microsoft.com/microsoft-teams"],["Medium","#111","M","medium.com"],["Substack","#ff6719","S","substack.com"],["Patreon","#ff424d","P","patreon.com"],["SoundCloud","#ff5500","☁","soundcloud.com"],["Spotify","#1db954","♫","spotify.com"],["Behance","#1769ff","Bē","behance.net"],["Dribbble","#ea4c89","●","dribbble.com"],["DeviantArt","#05cc47","D","deviantart.com"],["Flickr","#0063dc","fl","flickr.com"]];
+var LIGHT={"#fffc00":1,"#fee500":1,"#53fc18":1};
+var LIVE={connected:0,scheduled:0,published:0,unread:0};
+var BANDS=[
+{d:"r",s:34,t:["CONNECT est accessible gratuitement.","Connectez vos comptes sociaux.","5 publications programmées par mois.","2 réseaux maximum par publication.","Un compte par plateforme.","Statistiques de base incluses.","Historique des 7 derniers jours."]},
+{d:"l",s:42,t:["Découvrez CONNECT Premium.","Publications illimitées.","Plusieurs comptes par plateforme.","Tous vos réseaux dans une publication.","Statistiques avancées.","Historique illimité."]},
+{d:"r",s:38,t:["Préparez vos publications à l’avance.","Organisez votre calendrier.","Gagnez du temps avec la programmation.","Centralisez vos contenus.","Gérez votre présence numérique plus facilement."]}];
+var ADV=[["📤","Publications","Une vidéo, plusieurs réseaux"],["⏰","Programmation","À l’heure exacte"],["🔗","Réseaux","Connectez vos comptes"],["📊","Statistiques","Suivez vos résultats"],["🔔","Notifications","Restez informé"],["🕘","Historique","Retrouvez tout"],["🔄","Synchronisation","Tout au même endroit"],["👑","Premium","Plus de liberté"]];
+var CONN=["Facebook","Instagram","TikTok","X","YouTube"];
 
-$('fSignup').onsubmit=function(e){
-  e.preventDefault();var f=e.target,er=$('eSignup');er.textContent='';
+function tile(p,extra){return '<a class="lg" href="https://'+p[3]+'" target="_blank" rel="noopener noreferrer" aria-label="'+p[0]+'" style="'+(extra||'')+'background:'+p[1]+';color:'+(LIGHT[p[1]]?'#000':'#fff')+'">'+p[2]+'</a>'}
+function mq(inner,dir,sec){return '<div class="mq"><div class="tr '+dir+'" style="--d:'+sec+'s">'+inner+inner+'</div></div>'}
+function build(){
+  var a=P.slice(0,22),b=P.slice(22);
+  $('logos').innerHTML=mq(a.map(function(p){return tile(p)}).join(''),'l',46)+mq(b.map(function(p){return tile(p)}).join(''),'r',52);
+  $('ring').innerHTML=P.slice(0,6).map(function(p,i){return tile(p,'--a:'+(i*60)+'deg;')}).join('');
+  $('bands').innerHTML=BANDS.map(function(b){var h=b.t.map(function(t){return '<span class="cap g">'+t+'</span>'}).join('');return mq(h,b.d,b.s)}).join('');
+  var L=[["Comptes connectés",LIVE.connected],["Publications programmées",LIVE.scheduled],["Publications publiées",LIVE.published],["Notifications non lues",LIVE.unread]];
+  $('stats').innerHTML=L.map(function(x){return '<div class="st g"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');
+  $('nets').innerHTML=CONN.map(function(n){var p=P.filter(function(q){return q[0]===n})[0];return '<div class="net">'+tile(p)+'<i></i>Non connecté</div>'}).join('');
+  $('adv').innerHTML=ADV.map(function(x){return '<div class="av g"><b>'+x[0]+'</b><em>'+x[1]+'</em>'+x[2]+'</div>'}).join('');
+}
+build();
+if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||4)<=2)document.documentElement.classList.add('lite');
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},1800)}
+document.addEventListener('click',function(e){var s=e.target.closest('[data-soon]');if(s)toast(s.dataset.soon+' : bientôt disponible')});
+
+function enter(d){save({access:d.access_token,refresh:d.refresh_token});
+  var u=d.user||{},n=(u.user_metadata&&u.user_metadata.full_name)||'';
+  $('who').textContent=n||u.email||'';show('app');window.scrollTo(0,0)}
+
+$('fSignup').onsubmit=function(e){e.preventDefault();var f=e.target,er=$('eSignup');er.textContent='';
   var email=$('sEmail').value.trim(),pass=$('sPass').value,name=$('sName').value.trim();
   if(!name||!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Nom et e-mail valides requis.';return}
   if(pass.length<8){er.textContent='Mot de passe : 8 caractères minimum.';return}
   if(!$('sOk').checked){er.textContent='Acceptez les conditions pour continuer.';return}
   busy(f,true);
-  api('signup',{email:email,password:pass,data:{full_name:name,phone:$('sPhone').value.trim()}}).then(function(r){
-    busy(f,false);
-    if(!r.ok){er.textContent=msg(r.d);return}
-    if(r.d.access_token){enter(r.d);return}
-    pendingEmail=email;$('vInfo').textContent='Code envoyé à : '+email;show('verify');
-  }).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'});
-};
+  api('signup',{email:email,password:pass,data:{full_name:name,phone:$('sPhone').value.trim()}}).then(function(r){busy(f,false);
+    if(!r.ok){er.textContent=msg(r.d);return}if(r.d.access_token){enter(r.d);return}
+    pendingEmail=email;$('vInfo').textContent='Code envoyé à : '+email;show('verify')}).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'})};
+$('fVerify').onsubmit=function(e){e.preventDefault();var f=e.target,er=$('eVerify');er.textContent='';
+  var t=$('code').value.trim();if(t.length<6){er.textContent='Entrez le code complet.';return}busy(f,true);
+  api('verify',{type:'signup',email:pendingEmail,token:t}).then(function(r){busy(f,false);if(!r.ok){er.textContent=msg(r.d);return}enter(r.d)}).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'})};
+$('resend').onclick=function(){var er=$('eVerify');api('resend',{type:'signup',email:pendingEmail}).then(function(r){er.className=r.ok?'err ok':'err';er.textContent=r.ok?'Nouveau code envoyé.':msg(r.d)})};
+$('fLogin').onsubmit=function(e){e.preventDefault();var f=e.target,er=$('eLogin');er.textContent='';busy(f,true);
+  api('token?grant_type=password',{email:$('lEmail').value.trim(),password:$('lPass').value}).then(function(r){busy(f,false);if(!r.ok){er.textContent=msg(r.d);return}enter(r.d)}).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'})};
+$('logout').onclick=function(){var s=load();clear();if(s)fetch(URL_+'/auth/v1/logout',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access}}).catch(function(){});show('home')};
 
-$('fVerify').onsubmit=function(e){
-  e.preventDefault();var f=e.target,er=$('eVerify');er.textContent='';
-  var t=$('code').value.trim();if(t.length<6){er.textContent='Entrez le code complet.';return}
-  busy(f,true);
-  api('verify',{type:'signup',email:pendingEmail,token:t}).then(function(r){
-    busy(f,false);
-    if(!r.ok){er.textContent=msg(r.d);return}
-    enter(r.d);
-  }).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'});
-};
-
-$('resend').onclick=function(){
-  var er=$('eVerify');er.textContent='';
-  api('resend',{type:'signup',email:pendingEmail}).then(function(r){
-    er.className=r.ok?'err ok':'err';er.textContent=r.ok?'Nouveau code envoyé.':msg(r.d);
-  });
-};
-
-$('fLogin').onsubmit=function(e){
-  e.preventDefault();var f=e.target,er=$('eLogin');er.textContent='';
-  busy(f,true);
-  api('token?grant_type=password',{email:$('lEmail').value.trim(),password:$('lPass').value}).then(function(r){
-    busy(f,false);
-    if(!r.ok){er.textContent=msg(r.d);return}
-    enter(r.d);
-  }).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'});
-};
-
-$('logout').onclick=function(){
-  var s=load();clear();
-  if(s)fetch(URL_+'/auth/v1/logout',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access}}).catch(function(){});
-  show('home');
-};
-
-setTimeout(function(){
-  var s=load();
-  if(!s){show('home');return}
-  fetch(URL_+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access}}).then(function(r){
-    if(!r.ok)throw 0;return r.json();
-  }).then(function(u){enter({access_token:s.access,refresh_token:s.refresh,user:u})}).catch(function(){clear();show('home')});
-},2800);
+setTimeout(function(){var s=load();if(!s){show('home');return}
+  fetch(URL_+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access}}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(u){enter({access_token:s.access,refresh_token:s.refresh,user:u})}).catch(function(){clear();show('home')})},2600);
 </script>
 </body>
 </html>
