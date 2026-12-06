@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CONNECT</title>
+<style>
+:root{--bg:#0b1224;--bg2:#16264a;--text:#fff;--muted:#8fa0c0;--blue:#4a90f5;--cyan:#5fd4f4;--glass:rgba(255,255,255,.07);--edge:rgba(120,170,255,.35);--err:#ff7a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;color-scheme:dark}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(120% 60% at 50% 0%,var(--bg2),var(--bg) 70%);overflow-y:auto}
+.screen.on{display:flex}
+.logo{width:120px;height:120px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:42px;margin:24px 0 8px}
+h2{font-size:28px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.5;margin:0 0 18px}
+form,.btns{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+input{font:inherit;font-size:17px;padding:16px;border-radius:16px;color:var(--text);background:var(--glass);border:1px solid var(--edge);outline:none}
+input:focus{border-color:var(--cyan)}
+button{font:inherit;font-weight:600;font-size:18px;padding:16px;border-radius:999px;cursor:pointer;color:var(--text);border:1px solid var(--edge);background:var(--glass)}
+button.main{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 24px rgba(74,144,245,.35)}
+button:disabled{opacity:.5}
+a,.link{color:var(--blue);background:none;border:0;padding:0;font-size:16px;cursor:pointer;text-decoration:underline}
+.err{color:var(--err);min-height:20px;margin:0}
+.ok{color:var(--cyan)}
+label.chk{display:flex;gap:10px;text-align:left;color:var(--muted);font-size:15px;align-items:flex-start}
+label.chk input{width:22px;height:22px;flex:none;padding:0}
+#code{text-align:center;letter-spacing:10px;font-size:26px}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="screen on" id="splash">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4f4"/><stop offset="1" stop-color="#6a7ff0"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"><path d="M50 12a38 38 0 0 1 30 26"/><path d="M88 50a38 38 0 0 1-26 30"/><path d="M50 88a38 38 0 0 1-30-26"/><path d="M12 50a38 38 0 0 1 26-30"/></g></svg>
+  <h1>CONNECT</h1>
+  <p>Connectez vos réseaux.<br>Gagnez du temps.</p>
+</div>
+
+<div class="screen" id="home">
+  <h2>Un seul contenu.<br>Tous vos réseaux.</h2>
+  <p>Programmez vos publications et diffusez-les sur vos plateformes depuis une seule application.</p>
+  <div class="btns">
+    <button class="main" data-go="signup">Créer un compte</button>
+    <button data-go="login">Se connecter</button>
+  </div>
+</div>
+
+<div class="screen" id="login">
+  <h2>Content de vous revoir !</h2>
+  <p>Connectez-vous pour retrouver votre espace.</p>
+  <form id="fLogin" novalidate>
+    <input id="lEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+    <input id="lPass" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <p class="err" id="eLogin" role="alert"></p>
+    <button class="main" type="submit">Se connecter</button>
+  </form>
+  <p style="margin-top:18px">Pas encore de compte ? <button class="link" data-go="signup">Créer un compte</button></p>
+</div>
+
+<div class="screen" id="signup">
+  <h2>Rejoignez CONNECT</h2>
+  <p>Créez votre compte et commencez à gagner du temps.</p>
+  <form id="fSignup" novalidate>
+    <input id="sName" placeholder="Nom complet" autocomplete="name" required>
+    <input id="sEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+    <input id="sPhone" type="tel" placeholder="Numéro de téléphone (ex : 6XXXXXXXX)" autocomplete="tel">
+    <input id="sPass" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password" required>
+    <label class="chk"><input id="sOk" type="checkbox"> J'accepte les conditions d'utilisation et la politique de confidentialité.</label>
+    <p class="err" id="eSignup" role="alert"></p>
+    <button class="main" type="submit">Créer mon compte</button>
+  </form>
+  <p style="margin-top:18px">Vous avez déjà un compte ? <button class="link" data-go="login">Se connecter</button></p>
+</div>
+
+<div class="screen" id="verify">
+  <h2>Vérifiez votre compte</h2>
+  <p id="vInfo">Entrez le code reçu par e-mail.</p>
+  <form id="fVerify" novalidate>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000">
+    <p class="err" id="eVerify" role="alert"></p>
+    <button class="main" type="submit">Vérifier mon compte</button>
+    <button class="link" type="button" id="resend">Renvoyer le code</button>
+  </form>
+</div>
+
+<div class="screen" id="app">
+  <h2>Bienvenue 👋</h2>
+  <p id="who"></p>
+  <p>Ton compte est actif. Les prochains écrans arrivent ici.</p>
+  <div class="btns"><button id="logout">Se déconnecter</button></div>
+</div>
+
+<script>
+var URL_='https://wdawpfrusnphcquuyaes.supabase.co';
+var KEY='sb_publishable_AEH7wjti3-s_RFPP8bGeDg_ihNkmbg2';
+var pendingEmail='';
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on')}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+
+function save(s){try{localStorage.setItem('connect_session',JSON.stringify(s))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('connect_session'))}catch(e){return null}}
+function clear(){try{localStorage.removeItem('connect_session')}catch(e){}}
+
+function api(path,body){
+  return fetch(URL_+'/auth/v1/'+path,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})});
+}
+function msg(d){
+  var m=(d&&(d.msg||d.error_description||d.message))||'Erreur, réessayez.';
+  if(/already registered/i.test(m))return 'Cet e-mail a déjà un compte.';
+  if(/invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';
+  if(/not confirmed/i.test(m))return 'Compte non vérifié : vérifiez votre e-mail.';
+  if(/rate limit/i.test(m))return 'Trop d\'essais, patientez un peu.';
+  if(/expired|invalid/i.test(m))return 'Code incorrect ou expiré.';
+  return m;
+}
+function busy(f,on){f.querySelector('button[type=submit]').disabled=on}
+
+function enter(d){
+  save({access:d.access_token,refresh:d.refresh_token});
+  var name=(d.user&&d.user.user_metadata&&d.user.user_metadata.full_name)||'';
+  $('who').textContent=(name?name+' · ':'')+((d.user&&d.user.email)||'');
+  show('app');
+}
+
+$('fSignup').onsubmit=function(e){
+  e.preventDefault();var f=e.target,er=$('eSignup');er.textContent='';
+  var email=$('sEmail').value.trim(),pass=$('sPass').value,name=$('sName').value.trim();
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Nom et e-mail valides requis.';return}
+  if(pass.length<8){er.textContent='Mot de passe : 8 caractères minimum.';return}
+  if(!$('sOk').checked){er.textContent='Acceptez les conditions pour continuer.';return}
+  busy(f,true);
+  api('signup',{email:email,password:pass,data:{full_name:name,phone:$('sPhone').value.trim()}}).then(function(r){
+    busy(f,false);
+    if(!r.ok){er.textContent=msg(r.d);return}
+    if(r.d.access_token){enter(r.d);return}
+    pendingEmail=email;$('vInfo').textContent='Code envoyé à : '+email;show('verify');
+  }).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'});
+};
+
+$('fVerify').onsubmit=function(e){
+  e.preventDefault();var f=e.target,er=$('eVerify');er.textContent='';
+  var t=$('code').value.trim();if(t.length<6){er.textContent='Entrez le code complet.';return}
+  busy(f,true);
+  api('verify',{type:'signup',email:pendingEmail,token:t}).then(function(r){
+    busy(f,false);
+    if(!r.ok){er.textContent=msg(r.d);return}
+    enter(r.d);
+  }).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'});
+};
+
+$('resend').onclick=function(){
+  var er=$('eVerify');er.textContent='';
+  api('resend',{type:'signup',email:pendingEmail}).then(function(r){
+    er.className=r.ok?'err ok':'err';er.textContent=r.ok?'Nouveau code envoyé.':msg(r.d);
+  });
+};
+
+$('fLogin').onsubmit=function(e){
+  e.preventDefault();var f=e.target,er=$('eLogin');er.textContent='';
+  busy(f,true);
+  api('token?grant_type=password',{email:$('lEmail').value.trim(),password:$('lPass').value}).then(function(r){
+    busy(f,false);
+    if(!r.ok){er.textContent=msg(r.d);return}
+    enter(r.d);
+  }).catch(function(){busy(f,false);er.textContent='Pas de connexion internet.'});
+};
+
+$('logout').onclick=function(){
+  var s=load();clear();
+  if(s)fetch(URL_+'/auth/v1/logout',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access}}).catch(function(){});
+  show('home');
+};
+
+setTimeout(function(){
+  var s=load();
+  if(!s){show('home');return}
+  fetch(URL_+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access}}).then(function(r){
+    if(!r.ok)throw 0;return r.json();
+  }).then(function(u){enter({access_token:s.access,refresh_token:s.refresh,user:u})}).catch(function(){clear();show('home')});
+},2800);
+</script>
+</body>
+</html>
